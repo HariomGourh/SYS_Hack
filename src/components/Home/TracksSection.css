@@ -1,0 +1,369 @@
+/* src/components/Home/TracksSection.css */
+
+.premium-tracks-section {
+     padding: 150px 5%;
+     min-height: 100vh;
+     position: relative;
+     z-index: 1;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     /* Subtly parallaxing background utility */
+     background: radial-gradient(circle at center, rgba(188, 19, 254, 0.02) 0%, transparent 60%);
+     background-size: 100% 200%;
+}
+
+.premium-cards-grid {
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: center;
+     align-items: center;
+     gap: 60px;
+     perspective: 2000px;
+     margin-top: 80px;
+     width: 100%;
+     max-width: 1400px;
+     z-index: 2;
+}
+
+/* =========================================
+   TRACK CARD - MODULAR LAYOUT
+   ========================================= */
+.premium-track-card {
+     position: relative;
+     width: 350px;
+     height: 500px;
+     border-radius: 16px;
+     display: flex;
+     flex-direction: column;
+     overflow: hidden;
+     will-change: transform;
+     transform-style: preserve-3d;
+     cursor: pointer;
+
+     /* Constant float mapped per index */
+     animation: floatPremium 8s infinite ease-in-out;
+     animation-delay: calc(var(--i) * -2s);
+}
+
+/* Scale adjustments */
+.premium-track-card.small {
+     transform: scale(0.95);
+}
+
+.premium-track-card.featured {
+     width: 400px;
+     height: 560px;
+     z-index: 5;
+     transform: scale(1.05);
+     animation: floatPremiumFeatured 8s infinite ease-in-out;
+}
+
+@keyframes floatPremium {
+
+     0%,
+     100% {
+          transform: translateY(0) scale(var(--base-scale, 1));
+     }
+
+     50% {
+          transform: translateY(-15px) scale(var(--base-scale, 1));
+     }
+}
+
+@keyframes floatPremiumFeatured {
+
+     0%,
+     100% {
+          transform: translateY(0) scale(1.05);
+     }
+
+     50% {
+          transform: translateY(-20px) scale(1.05);
+     }
+}
+
+/* 1. Background Layers */
+.card-bg-layer {
+     position: absolute;
+     inset: 0;
+     background: rgba(10, 10, 15, 0.75);
+     backdrop-filter: blur(20px);
+     -webkit-backdrop-filter: blur(20px);
+     border: 1px solid rgba(255, 255, 255, 0.05);
+     border-radius: inherit;
+     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+     transition: all 0.3s;
+}
+
+.premium-track-card.featured .card-bg-layer {
+     border-color: rgba(188, 19, 254, 0.3);
+     box-shadow: 0 0 50px rgba(188, 19, 254, 0.15), inset 0 0 30px rgba(188, 19, 254, 0.05);
+}
+
+.card-noise-layer {
+     position: absolute;
+     inset: 0;
+     background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="1" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.06"/%3E%3C/svg%3E');
+     mix-blend-mode: overlay;
+     pointer-events: none;
+     z-index: 1;
+}
+
+/* 2. Glows & Sweeps */
+.card-spotlight-layer {
+     position: absolute;
+     top: var(--local-y, 50%);
+     left: var(--local-x, 50%);
+     width: 600px;
+     height: 600px;
+     background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0.15), transparent);
+     transform: translate(-50%, -50%);
+     opacity: 0;
+     transition: opacity 0.4s;
+     pointer-events: none;
+     z-index: 2;
+}
+
+.premium-track-card:hover .card-spotlight-layer {
+     opacity: 1;
+}
+
+.card-animated-border {
+     position: absolute;
+     inset: 0;
+     border-radius: inherit;
+     padding: 2px;
+     background: linear-gradient(135deg, transparent, var(--theme-color), transparent) border-box;
+     -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+     -webkit-mask-composite: xor;
+     mask-composite: exclude;
+     pointer-events: none;
+     background-size: 200% 200%;
+     animation: borderPan 5s ease infinite;
+     opacity: 0.7;
+     z-index: 3;
+}
+
+@keyframes borderPan {
+     0% {
+          background-position: 0% 0%;
+     }
+
+     50% {
+          background-position: 100% 100%;
+     }
+
+     100% {
+          background-position: 0% 0%;
+     }
+}
+
+.card-light-sweep {
+     position: absolute;
+     top: -100%;
+     left: -100%;
+     width: 300%;
+     height: 300%;
+     background: linear-gradient(45deg, transparent 45%, rgba(255, 255, 255, 0.08) 50%, transparent 55%);
+     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+     pointer-events: none;
+     z-index: 4;
+}
+
+.premium-track-card:hover .card-light-sweep {
+     transform: translate(50%, 50%);
+}
+
+/* 3. Micro Particles */
+.card-particles {
+     position: absolute;
+     inset: 0;
+     pointer-events: none;
+     overflow: hidden;
+     opacity: 0.5;
+     z-index: 5;
+}
+
+.card-particle {
+     position: absolute;
+     width: 2px;
+     height: 2px;
+     background: var(--theme-color);
+     border-radius: 50%;
+     box-shadow: 0 0 10px var(--theme-color);
+     animation: riseParticle 4s infinite linear;
+}
+
+@keyframes riseParticle {
+     0% {
+          transform: translateY(100px) scale(0);
+          opacity: 0;
+     }
+
+     20% {
+          opacity: 1;
+     }
+
+     80% {
+          opacity: 1;
+     }
+
+     100% {
+          transform: translateY(-400px) scale(1.5);
+          opacity: 0;
+     }
+}
+
+/* 4. Content Layer */
+.card-content-layer {
+     position: relative;
+     z-index: 10;
+     display: flex;
+     flex-direction: column;
+     height: 100%;
+     padding: 40px 35px;
+     transform: translateZ(40px);
+     /* 3D Depth Expansion */
+     pointer-events: none;
+}
+
+/* Header Ribbon */
+.card-top-bar {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     margin-bottom: 50px;
+}
+
+.card-id {
+     font-size: 1rem;
+     color: var(--theme-color);
+     font-family: var(--font-heading);
+     letter-spacing: 5px;
+}
+
+.card-status-dot {
+     width: 8px;
+     height: 8px;
+     border-radius: 50%;
+     background: var(--theme-color);
+     box-shadow: 0 0 15px var(--theme-color);
+     animation: statusPulse 2s infinite alternate;
+}
+
+@keyframes statusPulse {
+     0% {
+          opacity: 0.4;
+          box-shadow: 0 0 5px var(--theme-color);
+     }
+
+     100% {
+          opacity: 1;
+          box-shadow: 0 0 20px var(--theme-color);
+     }
+}
+
+/* Titles */
+.card-title {
+     font-size: 2.2rem;
+     letter-spacing: 2px;
+     font-family: var(--font-heading);
+     line-height: 1.1;
+     text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.card-subtitle {
+     color: var(--theme-color);
+     display: block;
+     text-shadow: 0 0 20px var(--theme-color);
+}
+
+.card-desc {
+     color: var(--color-text-muted);
+     line-height: 1.8;
+     font-size: 1.05rem;
+     margin-top: 30px;
+}
+
+/* Title Glitch Animation */
+.glitch-hover-trigger {
+     display: inline-block;
+}
+
+.premium-track-card:hover .glitch-hover-trigger {
+     animation: staticGlitch 0.3s steps(2, end);
+}
+
+@keyframes staticGlitch {
+     0% {
+          transform: translate(0);
+          text-shadow: none;
+     }
+
+     20% {
+          transform: translate(-2px, 1px);
+          text-shadow: 2px 0 var(--color-neon-cyan);
+     }
+
+     40% {
+          transform: translate(2px, -1px);
+          text-shadow: -2px 0 var(--color-neon-pink);
+     }
+
+     60% {
+          transform: translate(-1px, 2px);
+          text-shadow: 2px 0 var(--color-neon-purple);
+     }
+
+     80% {
+          transform: translate(1px, -2px);
+          text-shadow: -2px 0 var(--color-neon-cyan);
+     }
+
+     100% {
+          transform: translate(0);
+          text-shadow: none;
+     }
+}
+
+/* Hover Data Line Update */
+.card-data-container {
+     width: 100%;
+     height: 2px;
+     background: rgba(255, 255, 255, 0.1);
+     margin-top: 30px;
+     overflow: hidden;
+     border-radius: 2px;
+}
+
+.card-data-line {
+     width: 0%;
+     height: 100%;
+     background: var(--theme-color);
+     box-shadow: 0 0 10px var(--theme-color);
+     transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-track-card:hover .card-data-line {
+     width: 100%;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+     .premium-cards-grid {
+          gap: 40px;
+     }
+
+     .premium-track-card {
+          width: 100%;
+          max-width: 380px;
+          height: 480px;
+     }
+
+     .premium-track-card.featured {
+          width: 100%;
+          max-width: 400px;
+          transform: scale(1);
+     }
+}

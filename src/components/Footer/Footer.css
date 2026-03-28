@@ -1,0 +1,97 @@
+.footer-dock {
+     position: fixed;
+     bottom: 20px;
+     left: 50%;
+     transform: translateX(-50%);
+     z-index: 1000;
+     display: flex;
+     justify-content: center;
+}
+
+.dock-container {
+     display: flex;
+     gap: 15px;
+     padding: 10px 15px;
+     background: var(--glass-bg);
+     backdrop-filter: var(--glass-blur);
+     -webkit-backdrop-filter: var(--glass-blur);
+     border: var(--glass-border);
+     border-radius: 20px;
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dock-item {
+     position: relative;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     width: 50px;
+     height: 50px;
+     border-radius: 12px;
+     background: rgba(255, 255, 255, 0.05);
+     color: var(--color-text-main);
+     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+     cursor: pointer;
+}
+
+.dock-item:hover {
+     transform: scale(1.2) translateY(-10px);
+     background: rgba(0, 243, 255, 0.1);
+     color: var(--color-neon-cyan);
+     box-shadow: var(--glow-cyan);
+     z-index: 10;
+}
+
+.dock-item.active {
+     color: var(--color-neon-purple);
+     background: rgba(188, 19, 254, 0.1);
+     box-shadow: inset 0 0 10px rgba(188, 19, 254, 0.2);
+}
+
+.dock-item.separator {
+     margin-left: 10px;
+}
+
+.dock-item.separator::before {
+     content: '';
+     position: absolute;
+     left: -13px;
+     height: 30px;
+     width: 1px;
+     background: rgba(255, 255, 255, 0.2);
+}
+
+.dock-tooltip {
+     position: absolute;
+     top: -40px;
+     background: var(--glass-bg);
+     padding: 4px 10px;
+     border-radius: 6px;
+     font-family: var(--font-heading);
+     font-size: 0.7rem;
+     letter-spacing: 0.1em;
+     opacity: 0;
+     visibility: hidden;
+     transition: opacity 0.2s, transform 0.2s;
+     transform: translateY(10px);
+     white-space: nowrap;
+     border: var(--glass-border);
+}
+
+.dock-item:hover .dock-tooltip {
+     opacity: 1;
+     visibility: visible;
+     transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+     .dock-container {
+          gap: 8px;
+          padding: 8px 10px;
+     }
+
+     .dock-item {
+          width: 40px;
+          height: 40px;
+     }
+}

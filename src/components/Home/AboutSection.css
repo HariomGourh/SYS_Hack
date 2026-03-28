@@ -1,0 +1,346 @@
+.about-container {
+     position: relative;
+     overflow: hidden;
+     padding: 150px 5%;
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     max-width: 1400px;
+     margin: 0 auto;
+     z-index: 1;
+}
+
+/* Background Parallax Glow */
+.about-bg-glow {
+     position: absolute;
+     top: var(--mouse-y, 50%);
+     left: var(--mouse-x, 50%);
+     width: 800px;
+     height: 800px;
+     background: radial-gradient(circle closest-side, rgba(0, 243, 255, 0.05), transparent);
+     transform: translate(-50%, -50%);
+     pointer-events: none;
+     z-index: 0;
+     transition: opacity 0.3s;
+}
+
+/* Top Titles */
+.section-header {
+     text-align: center;
+     margin-bottom: 80px;
+     position: relative;
+     z-index: 2;
+}
+
+.glitch-title {
+     font-size: clamp(3rem, 6vw, 5rem);
+     font-family: var(--font-heading);
+     color: #fff;
+     text-transform: uppercase;
+     text-shadow: 0 0 20px rgba(0, 243, 255, 0.8), 0 0 40px rgba(188, 19, 254, 0.4);
+     margin-bottom: 10px;
+     position: relative;
+     display: inline-block;
+     animation: glitch-flicker 3s infinite;
+}
+
+@keyframes glitch-flicker {
+
+     0%,
+     19%,
+     21%,
+     23%,
+     25%,
+     54%,
+     56%,
+     100% {
+          opacity: 1;
+          text-shadow: 0 0 20px rgba(0, 243, 255, 0.8), 2px 0 var(--color-neon-pink), -2px 0 var(--color-neon-purple);
+     }
+
+     20%,
+     24%,
+     55% {
+          opacity: 0.8;
+          text-shadow: none;
+          transform: translateX(2px);
+     }
+
+     22% {
+          transform: translateX(-2px);
+     }
+}
+
+.subtitle {
+     font-size: 1.2rem;
+     color: var(--color-text-muted);
+     letter-spacing: 4px;
+     font-family: var(--font-heading);
+     text-transform: uppercase;
+}
+
+/* 2-Column Grid */
+.about-grid {
+     display: grid;
+     grid-template-columns: 1.2fr 0.8fr;
+     gap: 60px;
+     align-items: center;
+     z-index: 2;
+     position: relative;
+}
+
+@media (max-width: 1024px) {
+     .about-grid {
+          grid-template-columns: 1fr;
+     }
+}
+
+/* Terminal Side */
+.mission-terminal {
+     position: relative;
+     background: rgba(10, 10, 15, 0.6);
+     border: 1px solid rgba(0, 243, 255, 0.2);
+     box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 243, 255, 0.05);
+     border-radius: 12px;
+     overflow: hidden;
+     backdrop-filter: blur(10px);
+}
+
+.mission-terminal::after {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+     pointer-events: none;
+     z-index: 0;
+}
+
+.scan-line {
+     position: absolute;
+     width: 100%;
+     height: 4px;
+     background: rgba(0, 243, 255, 0.5);
+     box-shadow: 0 0 20px var(--color-neon-cyan);
+     opacity: 0.4;
+     animation: scan 4s linear infinite;
+     z-index: 10;
+     pointer-events: none;
+}
+
+@keyframes scan {
+     0% {
+          top: -10%;
+     }
+
+     100% {
+          top: 110%;
+     }
+}
+
+.terminal-header {
+     border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+     padding: 15px 25px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     background: rgba(0, 243, 255, 0.05);
+     position: relative;
+     z-index: 1;
+}
+
+.terminal-dot {
+     width: 10px;
+     height: 10px;
+     border-radius: 50%;
+     background: var(--color-neon-pink);
+     box-shadow: 0 0 10px var(--color-neon-pink);
+     animation: blink 2s infinite;
+}
+
+.stats-container {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+     gap: 20px;
+     padding: 30px;
+     position: relative;
+     z-index: 1;
+}
+
+.stat-card {
+     position: relative;
+     background: rgba(5, 5, 10, 0.8);
+     border: 1px solid rgba(255, 255, 255, 0.05);
+     border-radius: 8px;
+     padding: 25px 20px;
+     overflow: hidden;
+     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+     /* Floating loop */
+     animation: floatY 6s ease-in-out infinite;
+     animation-delay: calc(var(--i) * 0.5s);
+     transition: transform 0.1s;
+     /* GSAP quickTo will override this for hover */
+}
+
+@keyframes floatY {
+
+     0%,
+     100% {
+          transform: translateY(0);
+     }
+
+     50% {
+          transform: translateY(-8px);
+     }
+}
+
+.stat-card::before {
+     content: '';
+     position: absolute;
+     inset: 0;
+     border: 1px solid transparent;
+     border-radius: 8px;
+     background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-purple)) border-box;
+     -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+     -webkit-mask-composite: xor;
+     mask-composite: exclude;
+     opacity: 0.3;
+     animation: pulseBorder 3s infinite alternate;
+}
+
+@keyframes pulseBorder {
+     0% {
+          opacity: 0.2;
+     }
+
+     100% {
+          opacity: 0.8;
+     }
+}
+
+.stat-data-bar {
+     height: 3px;
+     background: var(--color-neon-cyan);
+     width: 0%;
+     margin-top: 15px;
+     box-shadow: 0 0 10px var(--color-neon-cyan);
+     transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.terminal-text-block {
+     padding: 0 30px 40px 30px;
+     position: relative;
+     z-index: 1;
+}
+
+.typing-cursor {
+     display: inline-block;
+     width: 10px;
+     height: 1.2em;
+     background: var(--color-neon-cyan);
+     animation: cursorBlink 1s step-end infinite;
+     vertical-align: middle;
+     margin-left: 5px;
+}
+
+/* Holographic Visual Right Column */
+.holographic-container {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     position: relative;
+     height: 500px;
+}
+
+.hologram-sphere {
+     width: 300px;
+     height: 300px;
+     border-radius: 50%;
+     border: 2px solid rgba(0, 243, 255, 0.3);
+     position: relative;
+     transform-style: preserve-3d;
+     animation: rotateSphere 20s linear infinite;
+     box-shadow: 0 0 60px rgba(0, 243, 255, 0.2), inset 0 0 60px rgba(0, 243, 255, 0.2);
+}
+
+.hologram-ring {
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     width: 120%;
+     height: 120%;
+     border: 1px dashed var(--color-neon-purple);
+     border-radius: 50%;
+     transform: translate(-50%, -50%) rotateX(70deg);
+     animation: rotateRing 15s linear infinite;
+     box-shadow: 0 0 20px rgba(188, 19, 254, 0.3);
+}
+
+.hologram-ring-2 {
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     width: 140%;
+     height: 140%;
+     border: 1px solid rgba(255, 0, 85, 0.3);
+     border-radius: 50%;
+     transform: translate(-50%, -50%) rotateY(70deg) rotateZ(45deg);
+     animation: rotateRingReverse 25s linear infinite;
+}
+
+.hologram-core {
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     width: 100px;
+     height: 100px;
+     background: radial-gradient(circle, rgba(0, 243, 255, 0.8) 0%, transparent 70%);
+     transform: translate(-50%, -50%);
+     filter: blur(10px);
+     animation: corePulse 2s infinite alternate;
+}
+
+@keyframes rotateSphere {
+     0% {
+          transform: rotateX(0deg) rotateY(0deg);
+     }
+
+     100% {
+          transform: rotateX(360deg) rotateY(360deg);
+     }
+}
+
+@keyframes rotateRing {
+     0% {
+          transform: translate(-50%, -50%) rotateX(70deg) rotateZ(0deg);
+     }
+
+     100% {
+          transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg);
+     }
+}
+
+@keyframes rotateRingReverse {
+     0% {
+          transform: translate(-50%, -50%) rotateY(70deg) rotateZ(360deg);
+     }
+
+     100% {
+          transform: translate(-50%, -50%) rotateY(70deg) rotateZ(0deg);
+     }
+}
+
+@keyframes corePulse {
+     0% {
+          transform: translate(-50%, -50%) scale(0.8);
+          opacity: 0.5;
+     }
+
+     100% {
+          transform: translate(-50%, -50%) scale(1.2);
+          opacity: 1;
+     }
+}
